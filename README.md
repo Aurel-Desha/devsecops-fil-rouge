@@ -141,14 +141,18 @@ Les commandes marchent telles quelles sous macOS, sous Linux ou WSL, et sous Win
    ```
 2. Pour chaque résultat, remplissez le tableau :
 
-   | Ligne | Règle | Vrai ou faux positif ? | Gravité selon vous | Correction proposée |
-   | 30–32 | sql-injection-db-cursor-execute | Vrai positif | Élevée | Utiliser une requête SQL paramétrée. |
-   | 32 | tainted-sql-string | Vrai positif | Élevée | Remplacer la f-string SQL par un paramètre ?. |
-   | 39 | subprocess-injection | Vrai positif | Critique | Valider les entrées utilisateur et utiliser une liste d'arguments. |
-   | 39 | subprocess-shell-true | Vrai positif | Critique | Remplacer shell=True par shell=False. |
-   | 45 | avoid-pyyaml-load | Vrai positif | Critique | Utiliser yaml.safe_load(). |
-   | 51 | avoid_app_run_with_bad_host | Contextuel (faux positif possible dans Docker) | Moyenne | Utiliser un serveur WSGI de production et contrôler l'exposition réseau. |
-   | 51 | debug-enabled | Vrai positif | Élevée, potentiellement critique | Désactiver le mode debug. |
+
+ | Ligne | Règle | Vrai ou faux positif ? | Gravité selon vous | Correction proposée |
+ | --- | --- | --- | --- | --- |
+ | 30–32 | `sql-injection-db-cursor-execute` | Vrai positif | Élevée | Utiliser une requête SQL paramétrée. |
+ | 32 | `tainted-sql-string` | Vrai positif | Élevée | Remplacer la f-string SQL par un paramètre `?`. |
+ | 39 | `subprocess-injection` | Vrai positif | Critique | Valider les entrées utilisateur et utiliser une liste d'arguments. |
+ | 39 | `dangerous-subprocess-use` | Vrai positif | Critique | Limiter les destinations autorisées. |
+ | 39 | `subprocess-shell-true` | Vrai positif | Critique | Remplacer `shell=True` par `shell=False` et utiliser une liste d'arguments. |
+ | 45 | `avoid-pyyaml-load` | Vrai positif | Critique | Utiliser `yaml.safe_load()`. |
+ | 51 | `avoid_app_run_with_bad_host` | Faux positif possible dans Docker | Moyenne | Utiliser un serveur WSGI et contrôler l'exposition réseau. |
+ | 51 | `debug-enabled` | Vrai positif | Élevée | Désactiver le mode debug. |
+
   
 
 3. Corrigez au minimum l'injection SQL de `/menus` et l'injection de commande de `/ping`. Pour `/ping`, demandez-vous d'abord si la route doit exister. Si vous jugez un résultat acceptable dans son contexte, documentez la décision dans le code : `# nosemgrep: <identifiant-de-la-règle>` en fin de ligne, et un commentaire qui la justifie.
