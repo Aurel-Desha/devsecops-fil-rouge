@@ -1,5 +1,5 @@
 FROM python:3.8
-ENV PAYMENT_API_KEY=pay_7f3c9a1e4b2d8f6a0c5e9b1d3f7a2c4e
+ENV PAYMENT_API_KEY=${PAYMENT_API_KEY}
 ADD . /app
 WORKDIR /app
 RUN pip install -r app/requirements.txt
